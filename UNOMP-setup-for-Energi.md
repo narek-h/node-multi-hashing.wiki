@@ -69,7 +69,8 @@ Without any change, this config is supposed to work for your system. I prefer ch
 
 Set 
 `address` - I use address from `energi-cli getaccountaddress label`
-`daemon` configs (user/pass, port) to allow connecting to energid.
+`daemon` configs (user/pass, port ֊ 19796 by default) to allow connecting to energid.
+Set `"enabled"` to 'true' and coin to `"energi.json"`
 
 For more info refer to the same [config section](https://github.com/UNOMP/unified-node-open-mining-portal#pool-config). 
 
