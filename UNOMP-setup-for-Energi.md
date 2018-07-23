@@ -68,13 +68,16 @@ Without any change, this config is supposed to work for your system. I prefer ch
 ###pool_config/energi.json
 
 Set 
-`address` - I use address from `energi-cli getaccountaddress label`
-`daemon` configs (user/pass, port ֊ 19796 by default) to allow connecting to energid.
-Set `"enabled"` to 'true' and coin to `"energi.json"`
+`"address":` value can be retrieved by `energi-cli getaccountaddress label`,
+`daemon` configs
+(user/pass, port ֊ 19796 by default) to allow connecting to energid.
+
+Set `"enabled"` to 'true' and coin to `"energi.json"`, `"auxes": []`, `"diff:"` can be set to 30, `"minimumPayment":` can be set to 0.1, also set correct `"rewardRecipients"` addresses.
 
 For more info refer to the same [config section](https://github.com/UNOMP/unified-node-open-mining-portal#pool-config). 
 
-## Run 
-1. Run `energid`
-2. Run unomp server with `node init.js`. Make sure it runs without error and got connected to the daemon
-3. Run gpu miner with `./energiminer/energiminer -S 127.0.0.1:3256 --userpass user:pass`
+## Run
+1. Run `sudo service redis status` to make sure redist service is started (it shows green "active (running)" text), if no, then Run `sudo service redis start`
+2. Run `energid`
+3. Run unomp server with `node --harmony init.js`. Make sure it runs without error and got connected to the daemon
+4. To run gpu miner with `./energiminer/energiminer -P stratum+tcp://<yourTransactionAddress>@<serverAddress>:3256 ` and append `-G` (for openCL) or `-U` (for CUDA)
