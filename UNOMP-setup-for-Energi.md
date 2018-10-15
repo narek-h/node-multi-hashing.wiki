@@ -12,8 +12,7 @@ nvm install 0.10.25
 nvm use 0.10.25
 nvm alias default v0.10.25
 ```
-
-Setup instructions in [upstream repo](https://github.com/UNOMP/unified-node-open-mining-portal#1-downloading--installing) for getting unomp. 
+In case, refer to setup instructions in [upstream repo](https://github.com/UNOMP/unified-node-open-mining-portal#1-downloading--installing)
 
  ## Install Redis 
  You can use [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-redis-on-ubuntu-16-04)
@@ -48,6 +47,7 @@ There are 3 config files needed
 
 ### config.json
 As described in [configuration section](https://github.com/UNOMP/unified-node-open-mining-portal#2-configuration) move `config_example.json` to `config.json`. 
+
 `config.json.example` is modified to contain Energi specific changes. 
 Review and modify the needed sections. Particularly set  `"website" : {"stratumHost" : <yourHost>, "port" : 8080}`.
 `"switching"` section is not used. 
@@ -65,9 +65,10 @@ Review and modify the needed sections. Particularly set  `"website" : {"stratumH
 Move `pool_configs/energi.json.example` to `pool_config/energi.json`. 
 
 Set 
-`"address":` value can be retrieved by `energi-cli getaccountaddress label`,
-`daemon` configs
-(user/pass, port ֊ 19796 by default) to allow connecting to energid.
+.`"address":` value can be retrieved by `energi-cli getaccountaddress label`,
+.`daemon` configs
+  (user/pass, port ֊ 19796 by default) to allow connecting to energid.
+. Adjust the stratum ports
 
 For more info refer to the same [config section](https://github.com/UNOMP/unified-node-open-mining-portal#pool-config). 
 
@@ -91,7 +92,7 @@ After=basic.target
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/home/<yourUser>/unomp
+WorkingDirectory=<unomp dir>
 ExecStart= /home/<yourUser>/.nvm/v0.10.25/bin/node --harmony init.js
 Restart=on-failure # or always, on-abort, etc
 
@@ -103,3 +104,9 @@ Then run the service with
 ```
 sudo systemctl start pool
 ```
+
+## Energi Internal Notes
+.`pool` security group on AWS opens  3008-3256 ports, so to not modify that in pool config use ports in that range. 
+. The URLs in package.json files for `node-merged-pool` and `node-multi-hashing` are set to github, so should work after the repos are synced. Before that they can be installed manually (by cloning). 
+. On existing pool servers the unomp is located in `/home/narek` since there were issues setting up this for `energid` user. The described setup can be done for any regular user.
+ 
