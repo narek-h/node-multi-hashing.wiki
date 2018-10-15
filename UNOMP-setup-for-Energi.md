@@ -3,7 +3,7 @@ This is a guide to setup UNOMP with Energi support
 Note: For the setup we used pretty old version of node.js and some old npm packages. 
 Most probably the codes can be refactored to work with newer packages but for now we keep using the packages which don't require fixes in original code.
 
-##Install Dependencies 
+## Install Dependencies
 ```
 sudo apt-get install build-essential libssl-dev npm nodejs
 curl https://raw.githubusercontent.com/creationix/nvm/v0.16.1/install.sh | sh
