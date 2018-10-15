@@ -13,7 +13,7 @@ nvm use 0.10.25
 nvm alias default v0.10.25
 ```
 
-Setup instructions from [base repo](https://github.com/UNOMP/unified-node-open-mining-portal#1-downloading--installing) for getting unomp. 
+Setup instructions in [upstream repo](https://github.com/UNOMP/unified-node-open-mining-portal#1-downloading--installing) for getting unomp. 
 
  ## Install Redis 
  You can use [this guide](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-redis-on-ubuntu-16-04)
