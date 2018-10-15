@@ -106,7 +106,9 @@ sudo systemctl start pool
 ```
 
 ## Energi Internal Notes
+
 .`pool` security group on AWS opens  3008-3256 ports, so to not modify that in pool config use ports in that range. 
-. The URLs in package.json files for `node-merged-pool` and `node-multi-hashing` are set to github, so should work after the repos are synced. Before that they can be installed manually (by cloning). 
-. On existing pool servers the unomp is located in `/home/narek` since there were issues setting up this for `energid` user. The described setup can be done for any regular user.
- 
+
+.The URLs in package.json files for `node-merged-pool` and `node-multi-hashing` are set to github, so should work after the repos are synced. Before that they can be installed manually (by cloning). 
+
+.On existing pool servers the unomp is located in `/home/narek` since there were issues setting up this for `energid` user. The described setup can be done for any regular user.
